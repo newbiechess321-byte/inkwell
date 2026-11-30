@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkwell — Stories worth your time</title>
+  <meta name="description" content="Inkwell is a quiet home for thoughtful essays. Read independent writers, or publish your own story in minutes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311141a'/%3E%3Cpath d='M23 8c-5 .2-9.2 4-11.2 8.6L10 22l4.8-1.2C19.5 18.6 22.8 13.1 23 8Z' fill='none' stroke='%238b96ff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M8 24l4.6-4.6' stroke='%238b96ff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero">
+        <p class="eyebrow">A home for thoughtful writing</p>
+        <h1>Stories worth <em>your</em> time.</h1>
+        <p class="lede">
+          Inkwell is a quiet place to read essays from independent writers — and to publish
+          your own. No feed algorithms. No noise. Just writing.
+        </p>
+        <form class="search" id="search-form" role="search">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Search stories, topics, authors…" autocomplete="off" aria-label="Search stories">
+        </form>
+      </section>
+
+      <section class="feed" aria-labelledby="feed-title">
+        <h2 id="feed-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Stories</h2>
+        <div class="feed-head">
+          <div class="chips" id="tag-filters" aria-label="Filter by topic"></div>
+          <label class="sort">
+            Sort
+            <select id="sort-select" aria-label="Sort stories">
+              <option value="new">Newest</option>
+              <option value="top">Most liked</option>
+              <option value="old">Oldest</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="article-grid"></div>
+        <div class="empty" id="empty-state" hidden>
+          <h3>Nothing here yet</h3>
+          <p id="empty-message">Try a different search or topic.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none">
+            <path d="M20 4c-5.6.2-10.4 4.3-12.6 9.6L6 18l4.4-1.4C15.7 14.4 19.8 9.6 20 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M4 20l5.2-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Inkwell</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Explore</a>
+        <a href="write.html">Write</a>
+        <a href="auth.html#signup">Join</a>
+      </div>
+      <span class="footer-note">Server-backed demo — stories are saved in PostgreSQL.</span>
+    </div>
+  </footer>
+
+  <div id="toast-root"></div>
+  <script src="assets/api.js"></script>
+  <script src="assets/ui.js"></script>
+  <script src="assets/feed.js"></script>
+</body>
+</html>

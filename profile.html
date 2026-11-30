@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — Inkwell</title>
+  <meta name="description" content="A writer's profile on Inkwell.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311141a'/%3E%3Cpath d='M23 8c-5 .2-9.2 4-11.2 8.6L10 22l4.8-1.2C19.5 18.6 22.8 13.1 23 8Z' fill='none' stroke='%238b96ff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M8 24l4.6-4.6' stroke='%238b96ff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container" id="main">
+    <div class="profile-wrap" id="profile-root"><p class="loading">Loading profile…</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none">
+            <path d="M20 4c-5.6.2-10.4 4.3-12.6 9.6L6 18l4.4-1.4C15.7 14.4 19.8 9.6 20 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M4 20l5.2-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Inkwell</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Explore</a>
+        <a href="write.html">Write</a>
+      </div>
+      <span class="footer-note">Server-backed demo — stories are saved in PostgreSQL.</span>
+    </div>
+  </footer>
+
+  <div id="toast-root"></div>
+  <script src="assets/api.js"></script>
+  <script src="assets/ui.js"></script>
+  <script src="assets/profile.js"></script>
+</body>
+</html>

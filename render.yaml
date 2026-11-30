@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: inkwell
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Paste the Supabase (or Render Postgres) connection string in the
+      # Render dashboard when prompted. Never commit it to git.
+      - key: DATABASE_URL
+        sync: false
