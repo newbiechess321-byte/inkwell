@@ -11,7 +11,9 @@
 
   var grid = $("#article-grid");
   var empty = $("#empty-state");
+  var emptyTitle = $("#empty-title");
   var emptyMsg = $("#empty-message");
+  var emptyCta = $("#empty-cta");
   var chips = $("#tag-filters");
   var sortSelect = $("#sort-select");
   var searchForm = $("#search-form");
@@ -105,13 +107,17 @@
       if (!items.length) {
         grid.innerHTML = "";
         empty.hidden = false;
-        emptyMsg.textContent = state.q || state.tag
-          ? "No stories match that search yet. Try a different word or topic."
-          : "No stories have been published yet. Be the first to write one.";
+        var filtered = !!(state.q || state.tag);
+        emptyTitle.textContent = filtered ? "No matches found" : "No articles yet";
+        emptyMsg.textContent = filtered
+          ? "No articles match that search yet. Try a different word or topic."
+          : "No articles published yet — be the first to write one!";
+        emptyCta.hidden = filtered;
         return;
       }
 
       empty.hidden = true;
+      emptyCta.hidden = true;
       var feature = items.length >= 3;
       grid.innerHTML = items.map(function (a, i) {
         return cardHTML(a, feature && i === 0);
@@ -120,7 +126,9 @@
       if (requestId !== seq) return;
       grid.innerHTML = "";
       empty.hidden = false;
+      emptyTitle.textContent = "Something went wrong";
       emptyMsg.textContent = err.message;
+      emptyCta.hidden = true;
     }
   }
 

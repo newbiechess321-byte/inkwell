@@ -6,8 +6,7 @@ const express = require("express");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const bcrypt = require("bcryptjs");
-const { pool, initDb, DATABASE_URL } = require("./db");
-const { seedDatabase } = require("./seed");
+const { pool, initDb, cleanupLegacyDemoData, DATABASE_URL } = require("./db");
 
 const app = express();
 
@@ -633,7 +632,12 @@ let server;
 
 async function start() {
   await initDb();
-  const seeded = await seedDatabase(pool);
+  const removed = await cleanupLegacyDemoData();
+  if (removed.users || removed.articles) {
+    console.log(
+      `Removed legacy demo data: ${removed.users} account(s), ${removed.articles} article(s).`
+    );
+  }
   await pool.query("DELETE FROM sessions WHERE expires_at < now()");
 
   server = app.listen(PORT, () => {
@@ -645,9 +649,6 @@ async function start() {
     }
     console.log(`Inkwell is running at http://localhost:${PORT}`);
     console.log(`Database: ${host}`);
-    if (seeded) {
-      console.log("Seeded demo content. Sign in with maya / demo1234 (or daniel / lena).");
-    }
   });
 }
 

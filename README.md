@@ -10,11 +10,13 @@ PostgreSQL provider).
 - Email/username sign up and sign in with **bcrypt** password hashing
 - Server-side sessions stored in PostgreSQL, delivered as **HTTP-only cookies**
 - Secure cookies behind a proxy (`trust proxy` + `NODE_ENV=production`)
-- Publish stories, save drafts, edit and delete your own work
+- Anyone can read published stories without an account
+- Registered users can publish stories, save drafts, edit and delete their own work
 - Drafts are only visible to their author
 - Likes, tags, search, sorting, author profiles
-- Tables are created automatically at startup; demo content is seeded only when the
-  `users` table is empty
+- Homepage "About Me" hero introducing the author
+- Tables are created automatically at startup; the app starts with a clean feed and no
+  demo content
 - No build step, no front-end framework
 
 ## Requirements
@@ -47,7 +49,7 @@ PORT=3000
 NODE_ENV=development
 ```
 
-`DATABASE_URL` is required. TLS is enabled automatically for non-local hosts; you can
+`DATABASE_URL` is required. TLS is enabled in production and for non-local hosts; you can
 force it with `PGSSL=true` (or disable with `PGSSL=false`). Supabase pooler connections
 usually need `?sslmode=require` and work with either the "Session" or "Transaction"
 pooler URI.
@@ -101,8 +103,8 @@ npm run dev
    - `DATABASE_URL` — your Supabase URI
    - `NODE_ENV=production`
    - `PGSSL=true` if your provider needs TLS forced (Supabase does)
-5. Deploy. On first boot the server creates the tables and seeds the demo content, then
-   listens on `process.env.PORT` (Render provides it).
+5. Deploy. On first boot the server creates the tables, removes any legacy demo content,
+   then listens on `process.env.PORT` (Render provides it). The feed starts empty.
 
 `render.yaml` declares the service and marks `DATABASE_URL` as a secret you paste in the
 dashboard, so no credentials are committed.
@@ -110,18 +112,18 @@ dashboard, so no credentials are committed.
 > Free Render instances sleep after inactivity; the first request after a sleep takes a
 > few seconds. The `/api/health` check also verifies the database connection.
 
-## Demo accounts
+## Accounts and publishing
 
-Seeded on first run against an empty database, password `demo1234`:
+- **Reading is public.** Every published story is readable without signing in.
+- **Publishing requires an account.** Use the sign-up form on `auth.html` to create one;
+  accounts are stored permanently in PostgreSQL with bcrypt-hashed passwords.
+- The database starts empty. The homepage shows *"No articles published yet — be the
+  first to write one!"* until the first story is published.
 
-| Username | Email              |
-| -------- | ------------------ |
-| `maya`   | maya@inkwell.dev   |
-| `daniel` | daniel@inkwell.dev |
-| `lena`   | lena@inkwell.dev   |
-
-New accounts created with the sign-up form are stored permanently in PostgreSQL.
-**Change or remove the demo accounts before making a real launch.**
+On startup, an idempotent cleanup removes the original demo accounts (`maya`, `daniel`,
+`lena`) and their five seeded articles if they exist, so an existing database from the
+earlier version is cleaned automatically. It only matches the known demo ids and
+usernames, so real accounts are never touched.
 
 ## The database
 
@@ -130,11 +132,12 @@ New accounts created with the sign-up form are stored permanently in PostgreSQL.
 - Passwords are stored only as bcrypt hashes
 - Session tokens are random 256-bit values; only their SHA-256 hashes are stored
 - Sessions expire after 30 days and expired rows are pruned on login/startup
-- Seeding is guarded by a PostgreSQL advisory lock, so two instances starting together
-  cannot both seed
+- Startup cleanup is guarded by a PostgreSQL advisory lock, so two instances starting
+  together cannot race
+- No demo data is inserted automatically
 
 **Reset everything:** drop and recreate the database (or run the SQL below), then
-restart the server. Demo content is re-seeded automatically.
+restart the server. The feed starts empty.
 
 ```sql
 DROP TABLE IF EXISTS likes, sessions, articles, users CASCADE;
@@ -162,8 +165,7 @@ DROP TABLE IF EXISTS likes, sessions, articles, users CASCADE;
 │   └── style.css         Dark minimal theme
 ├── server/
 │   ├── index.js          Express app + JSON API
-│   ├── db.js             PostgreSQL pool, schema, SSL detection
-│   └── seed.js           Demo users and articles
+│   └── db.js             PostgreSQL pool, schema, legacy demo cleanup
 ├── .env.example          Template for local configuration
 ├── render.yaml           Render Blueprint
 ├── package.json
@@ -196,14 +198,13 @@ appropriate status code (400, 401, 403, 404, 500).
 
 ## Security notes
 
-This is a well-structured demo, not a hardened production service. It does use real
+This is a small, focused platform, not a hardened enterprise service. It does use real
 password hashing, real server sessions and secure cookies behind a proxy, but before
 exposing it to real users you should at minimum:
 
 - Add rate limiting on login/signup
 - Add CSRF protection or stricter origin checks for state-changing requests
 - Keep `DATABASE_URL` in environment variables only (never commit `.env`)
-- Change or remove the seeded demo accounts
 - Configure database backups, connection limits and monitoring
 - Consider a Content-Security-Policy header
 

@@ -14,13 +14,30 @@
 
   <main id="main">
     <div class="container">
-      <section class="hero">
-        <p class="eyebrow">A home for thoughtful writing</p>
-        <h1>Stories worth <em>your</em> time.</h1>
-        <p class="lede">
-          Inkwell is a quiet place to read essays from independent writers — and to publish
-          your own. No feed algorithms. No noise. Just writing.
-        </p>
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-card">
+          <div class="about-avatar" aria-hidden="true">TK</div>
+          <div class="about-content">
+            <p class="eyebrow">About Me</p>
+            <h1 id="about-title">Hi, I'm <em>Tushar Kumar</em>.</h1>
+            <p class="about-bio">
+              Raised in a defense family environment and having completed my 12th grade in
+              the PCM stream from Kendriya Vidyalaya, Bathinda Cantt, I bring a disciplined,
+              adaptable mindset and diverse life experiences to everything I build.
+            </p>
+            <p class="about-bio">
+              My journey in technology began with Python, where I developed a strong
+              foundation in logic and problem-solving, and naturally evolved into web
+              development with HTML, CSS, and JavaScript. I built this platform to share my
+              projects, technical learnings, and perspectives.
+            </p>
+            <div class="about-actions">
+              <a class="btn btn-primary" href="#stories">Read the stories</a>
+              <a class="btn btn-ghost" href="write.html">Write a story</a>
+            </div>
+          </div>
+        </div>
+
         <form class="search" id="search-form" role="search">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -30,7 +47,7 @@
         </form>
       </section>
 
-      <section class="feed" aria-labelledby="feed-title">
+      <section class="feed" id="stories" aria-labelledby="feed-title">
         <h2 id="feed-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Stories</h2>
         <div class="feed-head">
           <div class="chips" id="tag-filters" aria-label="Filter by topic"></div>
@@ -45,8 +62,9 @@
         </div>
         <div class="grid" id="article-grid"></div>
         <div class="empty" id="empty-state" hidden>
-          <h3>Nothing here yet</h3>
-          <p id="empty-message">Try a different search or topic.</p>
+          <h3 id="empty-title">No articles yet</h3>
+          <p id="empty-message">No articles published yet — be the first to write one!</p>
+          <p id="empty-cta" hidden><a class="btn btn-primary btn-sm" href="write.html">Write your first story</a></p>
         </div>
       </section>
     </div>
@@ -68,7 +86,7 @@
         <a href="write.html">Write</a>
         <a href="auth.html#signup">Join</a>
       </div>
-      <span class="footer-note">Server-backed demo — stories are saved in PostgreSQL.</span>
+      <span class="footer-note">Built by Tushar Kumar — stories are saved in PostgreSQL.</span>
     </div>
   </footer>
 

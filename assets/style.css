@@ -276,9 +276,9 @@ main { flex: 1 0 auto; }
 .menu-panel button:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
 .menu-panel button { color: var(--danger); }
 
-/* ---------- hero ---------- */
+/* ---------- about hero ---------- */
 
-.hero { padding: 84px 0 46px; }
+.about-hero { padding: 72px 0 40px; }
 
 .eyebrow {
   font-size: 0.78rem;
@@ -289,14 +289,54 @@ main { flex: 1 0 auto; }
   margin-bottom: 18px;
 }
 
-.hero h1 {
-  font-size: clamp(2.7rem, 6.4vw, 4.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  font-weight: 640;
-  max-width: 15ch;
+.about-card {
+  position: relative;
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(620px 260px at 0% 0%, rgba(139, 150, 255, 0.09), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
-.hero h1 em {
+.about-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(139, 150, 255, 0.55), transparent 60%);
+}
+
+.about-avatar {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 150, 255, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.about-content { min-width: 0; max-width: 74ch; }
+
+.about-hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 640;
+}
+.about-hero h1 em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -304,12 +344,23 @@ main { flex: 1 0 auto; }
   color: var(--accent);
 }
 
-.lede {
-  margin-top: 22px;
-  max-width: 46ch;
-  font-size: 1.06rem;
+.about-bio {
+  margin-top: 16px;
+  max-width: 70ch;
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--muted);
 }
+.about-bio + .about-bio { margin-top: 12px; }
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.about-hero .search { margin-top: 32px; max-width: 540px; }
 
 .search {
   position: relative;
@@ -1057,9 +1108,10 @@ textarea.input { height: auto; padding: 11px 14px; resize: vertical; line-height
 
 @media (max-width: 760px) {
   .container { padding: 0 20px; }
-  .hero { padding: 54px 0 34px; }
-  .hero h1 { max-width: 14ch; }
-  .lede { font-size: 1rem; }
+  .about-hero { padding: 48px 0 30px; }
+  .about-card { flex-direction: column; gap: 20px; padding: 26px 22px; }
+  .about-avatar { width: 58px; height: 58px; font-size: 1.25rem; border-radius: 16px; }
+  .about-bio { font-size: 0.97rem; }
   .feed-head { padding: 10px 0 20px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
